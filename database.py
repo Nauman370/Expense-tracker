@@ -27,12 +27,16 @@ def get_expenses():
                 cursor.execute("SELECT*FROM expenses" )
                 rows=cursor.fetchall()
                 return rows
-def delete_expense():
+def delete_expense(expense_id):
         with sqlite3.connect(database_path)as database:
                 cursor=database.cursor()
                 cursor.execute("""
                 DELETE FROM expenses 
-                WHERE expense_id=? 
-                ORDER BY id""",
-                ("")
-                               )
+                WHERE id=? 
+                """,
+                (expense_id,))
+def update_expense(time,category,item,price,expense_id):
+        with sqlite3.connect(database_path)as database:
+                cursor=database.cursor()
+                cursor.execute("UPDATE expenses SET time=?,category=?,item=?,price=? WHERE id=?",
+                (time,category,item,price,expense_id,))
