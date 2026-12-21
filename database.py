@@ -1,6 +1,8 @@
 import sqlite3
 import os
 
+
+
 base_dir = os.path.dirname(os.path.abspath(__file__))
 database_path = os.path.join(base_dir, "expense.db")
 def init_db():
