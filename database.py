@@ -27,3 +27,12 @@ def get_expenses():
                 cursor.execute("SELECT*FROM expenses" )
                 rows=cursor.fetchall()
                 return rows
+def delete_expense():
+        with sqlite3.connect(database_path)as database:
+                cursor=database.cursor()
+                cursor.execute("""
+                DELETE FROM expenses 
+                WHERE expense_id=? 
+                ORDER BY id""",
+                ("")
+                               )
