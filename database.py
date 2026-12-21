@@ -19,14 +19,11 @@ def add_expense(time,category,item,price):
                 cursor=database.cursor()
                 cursor.execute(
                         "INSERT INTO expenses (time,category,item,price) VALUES (?,?,?,?)",
-                        ("21- December-2026","Lesiure","PS5",500))
-        database.commit()
+                        (time,category,item,price))
 def get_expenses():
+       
        with sqlite3.connect(database_path)as database:
-
-        cursor=database.cursor()
-        cursor.execute("SELECT*FROM expenses" )
-        rows=cursor.fetchall()
-
-        for i in rows:
-                return (f" Time:{i[1]}|Type:{i[2]}|Thing:{i[3]}|Cost:{i[4]}")
+                cursor=database.cursor()
+                cursor.execute("SELECT*FROM expenses" )
+                rows=cursor.fetchall()
+                return rows
