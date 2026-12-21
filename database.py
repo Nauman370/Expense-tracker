@@ -1,6 +1,6 @@
 import sqlite3
 
-database_path=(r"C:\Users\Dell\Documents\GitHub\Expense-tracker\expense.db")
+database_path=(r"C:\Users\Dell\Documents\GitHub\Expense-tracker\expense")
 database=sqlite3.connect(database_path)
 cursor=database.cursor()
 
