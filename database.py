@@ -21,8 +21,5 @@ cursor.execute("SELECT*FROM expenses" )
 rows=cursor.fetchall()
 
 for i in rows:
-    print (i[1])
-    print (i[2])
-    print (i[3])
-    print (i[4])
+    print (f" Time:{i[1]}|Type:{i[2]}|Thing:{i[3]}|Cost:{i[4]}")
 database.close()
