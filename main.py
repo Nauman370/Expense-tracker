@@ -67,6 +67,7 @@ def addbutton():
         messagebox.showerror( "Error" ,"Please enter the price of the item you bought")
         return
     database.add_expense(date_value,category_value,item_value,price_value)
+    database.add_expense(date_entry.delete(0,tk.END),category.delete(0,tk.END),item_entry.delete(0,tk.END),price_entry.delete(0,tk.END))
 add_expensebutton=ttk.Button(form_frame,text="Add Expense",style="E.TButton",command=addbutton)
 add_expensebutton.grid(row=8,column=0,padx=10,pady=25 )
 
