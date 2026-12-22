@@ -57,7 +57,7 @@ def addbutton():
     if not date_value:
         messagebox.showerror( "Error" ,"Please Enter a Date")
         return
-    if not category_value:
+    if category_value=='Select the type of Expense':
         messagebox.showerror( "Error" ,"Please Select a Category")
         return
     if not item_value:
@@ -66,6 +66,7 @@ def addbutton():
     if not price_value:
         messagebox.showerror( "Error" ,"Please enter the price of the item you bought")
         return
+    database.add_expense(date_value,category_value,item_value,price_value)
 add_expensebutton=ttk.Button(form_frame,text="Add Expense",style="E.TButton",command=addbutton)
 add_expensebutton.grid(row=8,column=0,padx=10,pady=25 )
 
