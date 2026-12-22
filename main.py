@@ -46,10 +46,12 @@ price_entry.grid(row=1,column=3,padx=25,pady=10)
 style.configure("W.TEntry",foreground="seagreen")
 dollar_label=ttk.Label(form_frame,text="$")
 dollar_label.grid(row=1,column=4)
-def button_style():
 
-    style.configure("E.TButton",fieldbackground= "yellow",foreground="darkblue")
-add_expensebutton=ttk.Button(form_frame,text="Add Expense",style="E.TButton",command=button_style)
+style.configure("E.TButton",fieldbackground= "yellow",foreground="darkblue")
+def addbutton():
+    database.add_expense(date_entry.get(),category.get(),item_entry.get(),float(price_entry.get()))
+    database.add_expense(date_entry.delete,category.delete,item_entry.delete,price_entry.delete)
+add_expensebutton=ttk.Button(form_frame,text="Add Expense",style="E.TButton",command=addbutton)
 add_expensebutton.grid(row=8,column=0,padx=10,pady=25 )
 
 
