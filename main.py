@@ -43,13 +43,9 @@ category.state(["readonly"])
 style.configure("P.TEntry",foreground="seagreen")
 price_entry=ttk.Entry(form_frame,style="P.TEntry")
 price_entry.grid(row=1,column=3,padx=25,pady=10)
-def onfocusout(event):
-    value=price_entry.get()
-    if value and  not value.endswith("$"):
-        price_entry.delete(0,tk.END)
-        price_entry.insert(0,f"{value}$")
-price_entry.bind ("<FocusOut>",onfocusout)
-price_entry.bind("<Return>",onfocusout)
+style.configure("W.TEntry",foreground="seagreen")
+dollar_label=ttk.Label(form_frame,text="$")
+dollar_label.grid(row=1,column=4)
 def button_style():
 
     style.configure("E.TButton",fieldbackground= "yellow",foreground="darkblue")
