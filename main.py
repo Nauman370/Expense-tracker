@@ -1,5 +1,6 @@
 import tkinter as tk
-from tkinter import ttk, messagebox
+from tkinter import ttk
+from tkinter import messagebox
 from datetime import date
 import database
 
@@ -49,8 +50,22 @@ dollar_label.grid(row=1,column=4)
 
 style.configure("E.TButton",fieldbackground= "yellow",foreground="darkblue")
 def addbutton():
-    database.add_expense(date_entry.get(),category.get(),item_entry.get(),float(price_entry.get()))
-    database.add_expense(date_entry.delete,category.delete,item_entry.delete,price_entry.delete)
+    date_value=date_entry.get()
+    category_value=category.get()
+    item_value=item_entry.get()
+    price_value=price_entry.get()
+    if not date_value:
+        messagebox.showerror( "Error" ,"Please Enter a Date")
+        return
+    if not category_value:
+        messagebox.showerror( "Error" ,"Please Select a Category")
+        return
+    if not item_value:
+        messagebox.showerror( "Error" ,"Please enter the item you bought")
+        return
+    if not price_value:
+        messagebox.showerror( "Error" ,"Please enter the price of the item you bought")
+        return
 add_expensebutton=ttk.Button(form_frame,text="Add Expense",style="E.TButton",command=addbutton)
 add_expensebutton.grid(row=8,column=0,padx=10,pady=25 )
 
