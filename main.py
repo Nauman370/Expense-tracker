@@ -79,8 +79,15 @@ add_expensebutton.grid(row=8,column=0,padx=10,pady=25 )
 tree_table=ttk.Treeview(table_frame,selectmode="browse")
 tree_table.grid(row=0,column=1,)
 tree_vertical=ttk.Scrollbar(table_frame,orient="vertical",command=tree_table.yview)
-tree_vertical.grid(row=1,column=2)
+tree_vertical.grid(row=0,column=0)
 tree_table.configure(yscrollcommand=tree_vertical.set)
+tree_table["columns"]=('id',"date","category","item","price")
+tree_table.column("id",width=40,anchor="w")
+tree_table.column("date",width=120,anchor="w")
+tree_table.column("category",width=180,anchor="w")
+tree_table.column("item",width=180,anchor="w")
+tree_table.column("price",width=180,anchor="w")
+
 
 
 
