@@ -72,8 +72,16 @@ def addbutton():
     item_entry.delete(0,tk.END)
     price_entry.delete(0,tk.END)
     category.current(0)
+
 add_expensebutton=ttk.Button(form_frame,text="Add Expense",style="E.TButton",command=addbutton)
 add_expensebutton.grid(row=8,column=0,padx=10,pady=25 )
+
+tree_table=ttk.Treeview(table_frame,selectmode="browse")
+tree_table.grid(row=0,column=1,)
+tree_vertical=ttk.Scrollbar(table_frame,orient="vertical",command=tree_table.yview)
+tree_vertical.grid(row=1,column=2)
+tree_table.configure(yscrollcommand=tree_vertical.set)
+
 
 
 
