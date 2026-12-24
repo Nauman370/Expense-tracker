@@ -83,7 +83,7 @@ def refresh_table():
 
     rows=database.get_expenses()
     for row in rows:
-        tree_table.insert("",tk.END,values=row)
+        tree_table.insert("",tk.END,values=row,tags=(row[2],))
 def addbutton():
     date_value=date_entry.get()
     category_value=category.get()
