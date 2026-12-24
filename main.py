@@ -68,6 +68,13 @@ tree_table.heading("category",text="Category")
 tree_table.heading("item",text="item")
 tree_table.heading("price",text="Cost")
 
+tree_table.tag_configure("Lesiure",foreground="seagreen")
+tree_table.tag_configure("Bills ",foreground="MediumPurple")
+tree_table.tag_configure("Hobby ",foreground="DarkOliveGreen")
+tree_table.tag_configure("Food",foreground="salmon")
+tree_table.tag_configure("Transport ",foreground="BlueViolet")
+tree_table.tag_configure("Other ",foreground="blue4")
+
 tree_table["show"]=["headings"]
 def refresh_table():
     entries=tree_table.get_children()
