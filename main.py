@@ -48,7 +48,31 @@ style.configure("W.TEntry",foreground="seagreen")
 dollar_label=ttk.Label(form_frame,text="$")
 dollar_label.grid(row=1,column=4)
 
-style.configure("E.TButton",fieldbackground= "yellow",foreground="darkblue")
+tree_table=ttk.Treeview(table_frame,selectmode="browse")
+tree_table.grid(row=0,column=1,)
+tree_vertical=ttk.Scrollbar(table_frame,orient="vertical",command=tree_table.yview)
+tree_vertical.grid(row=0,column=0)
+tree_table.configure(yscrollcommand=tree_vertical.set)
+tree_table["columns"]=('id',"date","category","item","price")
+tree_table.column("id",width=40,anchor="w")
+tree_table.column("date",width=120,anchor="w")
+tree_table.column("category",width=180,anchor="w")
+tree_table.column("item",width=180,anchor="w")
+tree_table.column("price",width=180,anchor="w")
+
+tree_table.heading("id",text="S.No")
+tree_table.heading("date",text="Date of Entry")
+tree_table.heading("category",text="Category")
+tree_table.heading("item",text="item")
+tree_table.heading("price",text="Cost")
+def refresh_table():
+    entries=tree_table.get_children()
+    for entry in entries:
+        tree_table.delete(entry)
+
+    rows=database.get_expenses()
+    for row in rows:
+        tree_table.insert("",tk.END,values=row)
 def addbutton():
     date_value=date_entry.get()
     category_value=category.get()
@@ -72,24 +96,10 @@ def addbutton():
     item_entry.delete(0,tk.END)
     price_entry.delete(0,tk.END)
     category.current(0)
-
+    refresh_table()
+style.configure("E.TButton",fieldbackground= "yellow",foreground="darkblue")
 add_expensebutton=ttk.Button(form_frame,text="Add Expense",style="E.TButton",command=addbutton)
 add_expensebutton.grid(row=8,column=0,padx=10,pady=25 )
 
-tree_table=ttk.Treeview(table_frame,selectmode="browse")
-tree_table.grid(row=0,column=1,)
-tree_vertical=ttk.Scrollbar(table_frame,orient="vertical",command=tree_table.yview)
-tree_vertical.grid(row=0,column=0)
-tree_table.configure(yscrollcommand=tree_vertical.set)
-tree_table["columns"]=('id',"date","category","item","price")
-tree_table.column("id",width=40,anchor="w")
-tree_table.column("date",width=120,anchor="w")
-tree_table.column("category",width=180,anchor="w")
-tree_table.column("item",width=180,anchor="w")
-tree_table.column("price",width=180,anchor="w")
-
-
-
-
-
+refresh_table()
 root.mainloop()
