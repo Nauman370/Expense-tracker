@@ -89,7 +89,6 @@ def refresh_table():
     for row in rows:
         tree_table.insert("",tk.END,values=row,tags=(row[2],))
 def addbutton():
-    global date_value,category_value,item_value,price_value
     date_value=date_entry.get()
     category_value=category.get()
     item_value=item_entry.get()
@@ -129,11 +128,12 @@ def delete():
     refresh_table()
 delete_btn=ttk.Button(bottom_frame,text="Delete",command=delete)
 delete_btn.pack(side=tk.LEFT)
-def edit():
+def edit(event):
     global selected_expense
     selected=tree_table.selection()
     if not selected:
         messagebox.showerror("Warning","Select the row which is to be edited")
+        return
     row_data=tree_table.item(selected[0])["values"]
     selected_expense=row_data[0]
     date_entry.delete(0,tk.END)
@@ -148,10 +148,21 @@ tree_table.bind("<Double-1>",edit)
 
 
 def update():
+    global selected_expense
     if selected_expense is not None:
+        date_value=date_entry.get()
+        category_value=category.get()
+        item_value=item_entry.get()
+        price_value=price_entry.get()
         database.update_expense(selected_expense,date_value,category_value,item_value,price_value)
+
+
         selected_expense=None
-        refresh_table()
+    else:
+        messagebox.showerror("Warning","Select a row")
+        return
+
+    refresh_table()
 
 update_btn=ttk.Button(bottom_frame,text="update",command=update)
 update_btn.pack(side=tk.RIGHT)
