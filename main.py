@@ -49,6 +49,7 @@ price_entry.grid(row=1,column=3,padx=25,pady=10)
 style.configure("W.TEntry",foreground="seagreen")
 dollar_label=ttk.Label(form_frame,text="$")
 dollar_label.grid(row=1,column=4)
+selected_expense=None
 
 tree_table=ttk.Treeview(table_frame,selectmode="browse")
 tree_table.grid(row=0,column=0,sticky="nsew")
@@ -73,9 +74,12 @@ tree_table.tag_configure("Bills",foreground="MediumPurple")
 tree_table.tag_configure("Hobby",foreground="DarkOliveGreen")
 tree_table.tag_configure("Food",foreground="salmon")
 tree_table.tag_configure("Transport",foreground="BlueViolet")
-tree_table.tag_configure("Other ",foreground="blue4")
+tree_table.tag_configure("Other",foreground="blue4")
 
 tree_table["show"]=["headings"]
+
+bottom_frame=ttk.Frame(root)
+bottom_frame.pack(fill="x",padx=15,pady=5)
 def refresh_table():
     entries=tree_table.get_children()
     for entry in entries:
@@ -85,6 +89,7 @@ def refresh_table():
     for row in rows:
         tree_table.insert("",tk.END,values=row,tags=(row[2],))
 def addbutton():
+    global date_value,category_value,item_value,price_value
     date_value=date_entry.get()
     category_value=category.get()
     item_value=item_entry.get()
@@ -111,6 +116,44 @@ def addbutton():
 style.configure("E.TButton",fieldbackground= "yellow",foreground="darkblue")
 add_expensebutton=ttk.Button(form_frame,text="Add Expense",style="E.TButton",command=addbutton)
 add_expensebutton.grid(row=8,column=0,padx=10,pady=25 )
+
+
+def delete():
+    selected=tree_table.selection()
+    if not selected:
+        messagebox.showerror("Warning","Select a Row")
+        return
+    row_data=tree_table.item(selected[0])["values"]
+    expense_id=row_data[0]
+    database.delete_expense(expense_id)
+    refresh_table()
+delete_btn=ttk.Button(bottom_frame,text="Delete",command=delete)
+delete_btn.pack(side=tk.LEFT)
+def edit():
+    global selected_expense
+    selected=tree_table.selection()
+    if not selected:
+        messagebox.showerror("Warning","Select the row which is to be edited")
+    row_data=tree_table.item(selected[0])["values"]
+    selected_expense=row_data[0]
+    date_entry.delete(0,tk.END)
+    item_entry.delete(0,tk.END)
+    price_entry.delete(0,tk.END)
+    date_entry.insert(0,row_data[1])
+    category.set(row_data[2])
+    item_entry.insert(0,row_data[3])
+    price_entry.insert(0,row_data[4])
+
+tree_table.bind("<Double-1>",edit)
+
+
+def update():
+    if selected_expense is not None:
+        database.update_expense(selected_expense,date_value,category_value,item_value,price_value)
+        selected_expense=None
+        refresh_table()
+
+update_btn=ttk.Button(bottom_frame,text="update",command=update)
 
 refresh_table()
 root.mainloop()
