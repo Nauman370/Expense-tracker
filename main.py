@@ -140,7 +140,9 @@ def edit(event):
     category.set(row_data[2])
     item_entry.insert(0,row_data[3])
     price_entry.insert(0,row_data[4])
-tree_table.bind("<Button-1>",edit)
+    if not selected:
+        messagebox.showerror("Warning","Select a Row")
+tree_table.bind("<>",edit)
 
 
 def update():
