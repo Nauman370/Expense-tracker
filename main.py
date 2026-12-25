@@ -143,7 +143,6 @@ def edit(event):
     category.set(row_data[2])
     item_entry.insert(0,row_data[3])
     price_entry.insert(0,row_data[4])
-
 tree_table.bind("<Double-1>",edit)
 
 
@@ -167,5 +166,7 @@ def update():
 update_btn=ttk.Button(bottom_frame,text="update",command=update)
 update_btn.pack(side=tk.RIGHT)
 
+total_label=ttk.Label(bottom_frame,text=" total=0.0$")
+total_label.place(relx=0.5,rely=0.2)
 refresh_table()
 root.mainloop()
