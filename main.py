@@ -154,6 +154,7 @@ def update():
         refresh_table()
 
 update_btn=ttk.Button(bottom_frame,text="update",command=update)
+update_btn.pack(side=tk.RIGHT)
 
 refresh_table()
 root.mainloop()
