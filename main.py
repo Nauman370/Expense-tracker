@@ -81,13 +81,20 @@ tree_table["show"]=["headings"]
 bottom_frame=ttk.Frame(root)
 bottom_frame.pack(fill="x",padx=15,pady=5)
 def refresh_table():
+    global total
     entries=tree_table.get_children()
     for entry in entries:
         tree_table.delete(entry)
 
     rows=database.get_expenses()
+    total=0.0
     for row in rows:
+        try:
+            total+=float(row[4])
+        except ValueError:
+            pass
         tree_table.insert("",tk.END,values=row,tags=(row[2],))
+    total_label.config(text=f"Total:{total}")
 def addbutton():
     date_value=date_entry.get()
     category_value=category.get()
@@ -131,6 +138,8 @@ delete_btn.pack(side=tk.LEFT)
 def edit(event):
     global selected_expense
     selected=tree_table.selection()
+    if not selected:
+        return
     row_data=tree_table.item(selected[0])["values"]
     selected_expense=row_data[0]
     date_entry.delete(0,tk.END)
@@ -140,9 +149,7 @@ def edit(event):
     category.set(row_data[2])
     item_entry.insert(0,row_data[3])
     price_entry.insert(0,row_data[4])
-    if not selected:
-        messagebox.showerror("Warning","Select a Row")
-tree_table.bind("<Treeviewselect>",edit)
+tree_table.bind("<<TreeviewSelect>>",edit)
 
 
 def update():
