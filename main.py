@@ -131,9 +131,6 @@ delete_btn.pack(side=tk.LEFT)
 def edit(event):
     global selected_expense
     selected=tree_table.selection()
-    if not selected:
-        messagebox.showerror("Warning","Select the row which is to be edited")
-        return
     row_data=tree_table.item(selected[0])["values"]
     selected_expense=row_data[0]
     date_entry.delete(0,tk.END)
@@ -143,7 +140,7 @@ def edit(event):
     category.set(row_data[2])
     item_entry.insert(0,row_data[3])
     price_entry.insert(0,row_data[4])
-tree_table.bind("<Double-1>",edit)
+tree_table.bind("<Button-1>",edit)
 
 
 def update():
