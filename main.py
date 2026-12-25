@@ -142,7 +142,7 @@ def edit(event):
     price_entry.insert(0,row_data[4])
     if not selected:
         messagebox.showerror("Warning","Select a Row")
-tree_table.bind("<>",edit)
+tree_table.bind("<Treeviewselect>",edit)
 
 
 def update():
