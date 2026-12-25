@@ -37,7 +37,7 @@ def delete_expense(expense_id):
                 WHERE id=? 
                 """,
                 (expense_id,))
-def update_expense(time,category,item,price,expense_id):
+def update_expense(expense_id,time,category,item,price):
         with sqlite3.connect(database_path)as database:
                 cursor=database.cursor()
                 cursor.execute("UPDATE expenses SET time=?,category=?,item=?,price=? WHERE id=?",
