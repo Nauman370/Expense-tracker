@@ -50,7 +50,7 @@ style.configure("W.TEntry",foreground="seagreen")
 dollar_label=ttk.Label(form_frame,text="$")
 dollar_label.grid(row=1,column=4)
 selected_expense=None
-filter_frame=ttk.LabelFrame(root,text="filter",fill="x")
+filter_frame=ttk.LabelFrame(root,text="filter")
 filter_frame.pack(padx=20,pady=15)
 item_label=ttk.Label(filter_frame,text="Search Item")
 item_label.grid(row=0,column=0)
