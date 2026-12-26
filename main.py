@@ -70,8 +70,19 @@ category_box["values"]=('All',
 category_box.grid(row=1,column=2)
 category_box.current(0)
 category_box.state(["readonly"])
+style.configure("R.TButton",fieldbackground="black",foreground="white")
+reset_button=ttk.Button(form_frame,text="Reset",style="R.TButton")
+reset_button.grid(row=0,column=3)
+style.configure("F.TButton",fieldbackground="white",foreground="black")
+filter_button=ttk.Button(form_frame,text="Filter",style="F.TButton")
+filter_button.grid(row=0,column=4)
 
-reset_button=
+
+
+
+
+
+
 tree_table=ttk.Treeview(table_frame,selectmode="browse")
 tree_table.grid(row=0,column=0,sticky="nsew")
 tree_vertical=ttk.Scrollbar(table_frame,orient="vertical",command=tree_table.yview)
