@@ -52,3 +52,9 @@ def filter_expenses(search_text,category_filter):
                         parameters.append(category_filter)
                 cursor.execute(query,parameters)
                 return cursor.fetchall()
+def category_sum():
+        with sqlite3.connect(database_path)as database:
+                cursor=database.cursor()
+                query="SELECT category,SUM(price) FROM expenses GROUP BY category"
+                cursor.execute(query)
+                return cursor.fetchall()
