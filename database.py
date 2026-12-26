@@ -51,3 +51,4 @@ def filter_expenses(search_text,category_filter):
                         query+="AND category=?"
                         parameters.append(category_filter)
                 cursor.execute(query,parameters)
+                return cursor.fetchall()

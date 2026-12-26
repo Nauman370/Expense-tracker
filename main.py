@@ -13,10 +13,6 @@ label=ttk.Label(root,text="Finance Tracker")
 label.pack(padx=25,pady=5)
 form_frame=ttk.LabelFrame(root,text="Add Expense", padding=10)
 form_frame.pack(fill="x",padx=15,pady=10)
-table_frame=ttk.Frame(root)
-table_frame.rowconfigure(0,weight=1)
-table_frame.columnconfigure(0,weight=1)
-table_frame.pack(fill="both",padx=15,pady=10)
 date_label=ttk.Label(form_frame,text="Date")
 date_label.grid(row=0,column=0,padx=25)
 item=ttk.Label(form_frame,text="item")
@@ -76,7 +72,10 @@ reset_button.grid(row=0,column=3)
 style.configure("F.TButton",foreground="Dark Violet")
 filter_button=ttk.Button(filter_frame,text="Filter",style="F.TButton")
 filter_button.grid(row=0,column=4)
-
+table_frame=ttk.Frame(root)
+table_frame.rowconfigure(0,weight=1)
+table_frame.columnconfigure(0,weight=1)
+table_frame.pack(fill="both",padx=15,pady=10)
 
 
 
@@ -112,13 +111,14 @@ tree_table["show"]=["headings"]
 
 bottom_frame=ttk.Frame(root)
 bottom_frame.pack(fill="x",padx=15,pady=5)
-def refresh_table():
+def refresh_table(rows=None):
     global total
     entries=tree_table.get_children()
     for entry in entries:
         tree_table.delete(entry)
+    if rows is None:
 
-    rows=database.get_expenses()
+        rows=database.get_expenses()
     total=0.0
     for row in rows:
         try:
@@ -127,6 +127,7 @@ def refresh_table():
             pass
         tree_table.insert("",tk.END,values=row,tags=(row[2],))
     total_label.config(text=f"Total:{total}")
+
 def addbutton():
     date_value=date_entry.get()
     category_value=category.get()
@@ -155,6 +156,11 @@ style.configure("E.TButton",fieldbackground= "yellow",foreground="darkblue")
 add_expensebutton=ttk.Button(form_frame,text="Add Expense",style="E.TButton",command=addbutton)
 add_expensebutton.grid(row=8,column=0,padx=10,pady=25 )
 
+def apply_filter():
+    search=search_entry.get().strip()
+    category_f=category_box.get()
+    filtered=database.filter_expenses(search,category)
+    refresh_table(filtered)
 
 def delete():
     selected=tree_table.selection()
