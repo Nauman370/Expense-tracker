@@ -1,7 +1,8 @@
 import tkinter as tk
 from tkinter import ttk
 from tkinter import messagebox
-from datetime import date
+from matplotlib.figure import Figure
+from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 import database
 
 database.init_db()
@@ -16,7 +17,10 @@ maintab=ttk.Frame(notebook)
 charts=ttk.Frame(notebook)
 notebook.add(maintab,text="Tracker")
 notebook.add(charts,text="Expenses")
-notebook.pack(fill="x",expand=True,padx=15,pady=10)
+notebook.pack(fill="x",expand=True,padx=5,pady=5)
+chartsframe=ttk.Frame(charts)
+chartsframe.pack(fill="both",expand=True,padx=5,pady=5)
+def 
 form_frame=ttk.LabelFrame(maintab,text="Add Expense", padding=10)
 form_frame.pack(fill="x",padx=15,pady=10)
 date_label=ttk.Label(form_frame,text="Date")
