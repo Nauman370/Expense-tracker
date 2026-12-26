@@ -51,6 +51,16 @@ filter_frame.pack(padx=20,pady=15)
 item_label=ttk.Label(filter_frame,text="Search Item")
 item_label.grid(row=0,column=0)
 
+def apply_filter():
+    search=search_entry.get().strip()
+    category_f=category_box.get()
+    filtered=database.filter_expenses(search,category_f)
+    refresh_table(filtered)
+def reset_filter():
+    search_entry.delete(0,tk.END)
+    category_box.current(0)
+    refresh_table()
+
 search_entry=ttk.Entry(filter_frame,width=25)
 search_entry.grid(row=1,column=0)
 category_label=ttk.Label(filter_frame,text="Search the Category")
@@ -67,10 +77,10 @@ category_box.grid(row=1,column=2)
 category_box.current(0)
 category_box.state(["readonly"])
 style.configure("R.TButton",foreground="indigo")
-reset_button=ttk.Button(filter_frame,text="Reset",style="R.TButton")
+reset_button=ttk.Button(filter_frame,text="Reset",style="R.TButton",command=reset_filter)
 reset_button.grid(row=0,column=3)
 style.configure("F.TButton",foreground="Dark Violet")
-filter_button=ttk.Button(filter_frame,text="Filter",style="F.TButton")
+filter_button=ttk.Button(filter_frame,text="Filter",style="F.TButton",command=apply_filter)
 filter_button.grid(row=0,column=4)
 table_frame=ttk.Frame(root)
 table_frame.rowconfigure(0,weight=1)
@@ -155,13 +165,6 @@ def addbutton():
 style.configure("E.TButton",fieldbackground= "yellow",foreground="darkblue")
 add_expensebutton=ttk.Button(form_frame,text="Add Expense",style="E.TButton",command=addbutton)
 add_expensebutton.grid(row=8,column=0,padx=10,pady=25 )
-
-def apply_filter():
-    search=search_entry.get().strip()
-    category_f=category_box.get()
-    filtered=database.filter_expenses(search,category)
-    refresh_table(filtered)
-
 def delete():
     selected=tree_table.selection()
     if not selected:
