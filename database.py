@@ -42,3 +42,10 @@ def update_expense(expense_id,time,category,item,price):
                 cursor=database.cursor()
                 cursor.execute("UPDATE expenses SET time=?,category=?,item=?,price=? WHERE id=?",
                 (time,category,item,price,expense_id,))
+def filter_expenses(search_text,category_filter):
+        with sqlite3.connect(database_path)as database:
+                cursor=database.cursor()
+                query=("SELECT *FROM expenses WHERE item LIKE?")
+                parameters=[f"%{search_text}%"]
+                cursor.execute(query,parameters)
+                
