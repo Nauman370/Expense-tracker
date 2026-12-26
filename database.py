@@ -47,5 +47,7 @@ def filter_expenses(search_text,category_filter):
                 cursor=database.cursor()
                 query=("SELECT *FROM expenses WHERE item LIKE?")
                 parameters=[f"%{search_text}%"]
+                if category_filter!="All":
+                        query+="AND category=?"
+                        parameters.append(category_filter)
                 cursor.execute(query,parameters)
-                

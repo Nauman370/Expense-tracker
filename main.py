@@ -50,7 +50,28 @@ style.configure("W.TEntry",foreground="seagreen")
 dollar_label=ttk.Label(form_frame,text="$")
 dollar_label.grid(row=1,column=4)
 selected_expense=None
+filter_frame=ttk.LabelFrame(root,text="filter",fill="x")
+filter_frame.pack(padx=20,pady=15)
+item_label=ttk.Label(filter_frame,text="Search Item")
+item_label.grid(row=0,column=0)
 
+search_entry=ttk.Entry(filter_frame,width=25)
+search_entry.grid(row=1,column=0)
+category_label=ttk.Label(filter_frame,text="Search the Category")
+category_label.grid(row=0,column=2)
+category_box=ttk.Combobox(filter_frame,width=25)
+category_box["values"]=('All',
+                    'Lesiure',
+                    'Food',
+                    'Transport',
+                    'Bills',
+                    'Hobby',
+                    'Other')
+category_box.grid(row=1,column=2)
+category_box.current(0)
+category_box.state(["readonly"])
+
+reset_button=
 tree_table=ttk.Treeview(table_frame,selectmode="browse")
 tree_table.grid(row=0,column=0,sticky="nsew")
 tree_vertical=ttk.Scrollbar(table_frame,orient="vertical",command=tree_table.yview)
