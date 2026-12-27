@@ -58,3 +58,19 @@ def category_sum():
                 query="SELECT category,SUM(price) FROM expenses GROUP BY category"
                 cursor.execute(query)
                 return cursor.fetchall()
+
+def budgets():
+        with sqlite3.connect(database_path)as database:
+                cursor=database.cursor()
+                query=("""
+                     CREATE TABLE IF NOT EXISTS budget(
+                     category_id TEXT PRIMARY KEY,
+                     limit_budget REAL)
+                     """)
+                cursor.execute(query)
+def enter_budget(category_id,limit_budget):
+        with sqlite3.connect(database_path)as database:
+                cursor=database.cursor()
+                cursor.execute("INSERT INTO budget(limit_budget) VALUES(?)"
+                               ,(limit_budget))
+                
