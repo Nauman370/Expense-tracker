@@ -29,6 +29,11 @@ def chart():
         for row in data:
             category.append(row[0])
             total.append(row[1])
+        fig = Figure(figsize=(6, 4), dpi=100)
+        ax = fig.add_subplot(111)
+        ax.bar(category,total)
+        canvas=FigureCanvasTkAgg(fig,chartsframe)
+        canvas.draw()
 form_frame=ttk.LabelFrame(maintab,text="Add Expense", padding=10)
 form_frame.pack(fill="x",padx=15,pady=10)
 date_label=ttk.Label(form_frame,text="Date")
