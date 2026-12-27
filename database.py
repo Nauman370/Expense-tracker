@@ -76,5 +76,5 @@ def get_budget():
         with sqlite3.connect(database_path) as database:
                 cursor=database.cursor()
                 cursor.execute("SELECT*FROM budget")                
-                cursor.fetchall()
-                return
+                rows=cursor.fetchall()
+                return rows

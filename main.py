@@ -6,17 +6,22 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 import database
 
 database.init_db()
+database.budgets()
 root=tk.Tk()
 root.geometry("800x600")
 root.title("Finance Tracker")
 root.configure(bg="#74789E")
 label=ttk.Label(root,text="Finance Tracker")
 label.pack(padx=25,pady=5)
+style=ttk.Style()
+style.theme_use("clam")
 notebook=ttk.Notebook(root)
 maintab=ttk.Frame(notebook)
 charts=ttk.Frame(notebook)
+budget_tab=ttk.Frame(notebook)
 notebook.add(maintab,text="Tracker")
 notebook.add(charts,text="Expenses")
+notebook.add(budget_tab,text="Budget")
 notebook.pack(fill="x",expand=True,padx=5,pady=5)
 chartsframe=ttk.Frame(charts)
 chartsframe.pack(fill="both",expand=True,padx=5,pady=5)
@@ -35,7 +40,24 @@ def chart():
         canvas=FigureCanvasTkAgg(fig,chartsframe)
         canvas.draw()
         canvas.get_tk_widget().pack(fill="both", expand=True)
-
+budget_frame=ttk.Frame(budget_tab)
+budget_tab.pack(fill="both",expand=True,padx=5,pady=5)
+category_budget=ttk.Combobox(budget_tab,width=35)
+category_budget["values"]=('Select the type of Expense',
+                    'Lesiure',
+                    'Food',
+                    'Transport',
+                    'Bills',
+                    'Hobby',
+                    'Other')
+category_budget.current(0)
+category_budget.grid(row=0,column=1)
+category_budget.state[("readonly")]
+style.configure("B.TEntry",foreground="Dark Green")
+budget_entry=ttk.Entry(budget_tab,text="Enter the budget",style="B.TEntry")
+budget_entry.grid(row=0,column=4)
+style.configure("Q.TEntry",foreground="#C8A2C8")
+budget_button=ttk.Button(budget_tab,text="Submit")
 form_frame=ttk.LabelFrame(maintab,text="Add Expense", padding=10)
 form_frame.pack(fill="x",padx=15,pady=10)
 date_label=ttk.Label(form_frame,text="Date")
@@ -44,8 +66,6 @@ item=ttk.Label(form_frame,text="item")
 item.grid(row=0,column=2,padx=55)
 rate=ttk.Label(form_frame,text="Price")
 rate.grid(row=0,column=3,padx=55)
-style=ttk.Style()
-style.theme_use("clam")
 style.configure("D.TEntry",foreground="red")
 date_entry=ttk.Entry(form_frame,style="D.TEntry")
 date_entry.grid(row=1,column=0,padx=25,pady=10)
