@@ -4,14 +4,7 @@ from tkinter import messagebox
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 import customtkinter as ctk
-import sys
-import os
 import database
-
-if getattr(sys, 'frozen', False):
-    os.path.dirname(sys.executable)
-else:
-    os.path.dirname(os.path.abspath(__file__))
 database.init_db()
 database.budgets()
 ctk.set_default_color_theme("dark-blue")
