@@ -4,7 +4,6 @@ from tkinter import messagebox
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 import database
-
 database.init_db()
 database.budgets()
 root=tk.Tk()
@@ -22,7 +21,6 @@ budget_tab=ttk.Frame(notebook)
 notebook.add(maintab,text="Tracker")
 notebook.add(charts,text="Expenses")
 notebook.add(budget_tab,text="Budget")
-notebook.pack(fill="x",expand=True,padx=5,pady=5)
 chartsframe=ttk.Frame(charts)
 chartsframe.pack(fill="both",expand=True,padx=5,pady=5)
 def chart():
@@ -41,8 +39,8 @@ def chart():
         canvas.draw()
         canvas.get_tk_widget().pack(fill="both", expand=True)
 budget_frame=ttk.Frame(budget_tab)
-budget_tab.pack(fill="both",expand=True,padx=5,pady=5)
-category_budget=ttk.Combobox(budget_tab,width=35)
+notebook.pack(fill="both",expand=True,padx=5,pady=5)
+category_budget=ttk.Combobox(budget_frame,width=35)
 category_budget["values"]=('Select the type of Expense',
                     'Lesiure',
                     'Food',
@@ -54,9 +52,9 @@ category_budget.current(0)
 category_budget.grid(row=0,column=1)
 category_budget.state(["readonly"])
 style.configure("B.TEntry",foreground="Dark Green")
-budget_entry=ttk.Entry(budget_tab,text="Enter the budget",style="B.TEntry")
+budget_entry=ttk.Entry(budget_frame,text="Enter the budget",style="B.TEntry")
 budget_entry.grid(row=0,column=4)
-style.configure("Q.TEntry",foreground="#C8A2C8")
+style.configure("Q.Tbutton",foreground="#C8A2C8")
 form_frame=ttk.LabelFrame(maintab,text="Add Expense", padding=10)
 form_frame.pack(fill="x",padx=15,pady=10)
 date_label=ttk.Label(form_frame,text="Date")
@@ -130,12 +128,6 @@ table_frame=ttk.Frame(maintab)
 table_frame.rowconfigure(0,weight=1)
 table_frame.columnconfigure(0,weight=1)
 table_frame.pack(fill="both",padx=15,pady=10)
-
-
-
-
-
-
 tree_table=ttk.Treeview(table_frame,selectmode="browse")
 tree_table.grid(row=0,column=0,sticky="nsew")
 tree_vertical=ttk.Scrollbar(table_frame,orient="vertical",command=tree_table.yview)
@@ -246,10 +238,10 @@ def addbudget():
     if not budget_value:
         messagebox.showerror("Warning","Enter your budget")
         return()
-    database.enter_budget(budget_value,category_value)
+    database.enter_budget(category_value,budget_value)
     category_budget.current(0)
     budget_entry.delete(0,tk.END)
-budget_button=ttk.Button(budget_tab,text="Submit",style="Q.TEntry",command=addbudget)
+budget_button=ttk.Button(budget_tab,text="Submit",style="Q.TButton",command=addbudget)
 budget_button.grid(row=2,column=4)
 def update():
     global selected_expense
