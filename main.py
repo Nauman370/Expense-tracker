@@ -39,6 +39,7 @@ def chart():
         canvas.draw()
         canvas.get_tk_widget().pack(fill="both", expand=True)
 budget_frame=ttk.Frame(budget_tab)
+budget_frame.pack(fill="x")
 notebook.pack(fill="both",expand=True,padx=5,pady=5)
 category_budget=ttk.Combobox(budget_frame,width=35)
 category_budget["values"]=('Select the type of Expense',
@@ -241,7 +242,7 @@ def addbudget():
     database.enter_budget(category_value,budget_value)
     category_budget.current(0)
     budget_entry.delete(0,tk.END)
-budget_button=ttk.Button(budget_tab,text="Submit",style="Q.TButton",command=addbudget)
+budget_button=ttk.Button(budget_frame,text="Submit",style="Q.TButton",command=addbudget)
 budget_button.grid(row=2,column=4)
 def update():
     global selected_expense
