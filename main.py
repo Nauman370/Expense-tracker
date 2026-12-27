@@ -3,25 +3,28 @@ from tkinter import ttk
 from tkinter import messagebox
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
+from tkinter import customtkinter as ctk
 import database
 database.init_db()
 database.budgets()
-root=tk.Tk()
+root=ctk.CTk()
 root.geometry("800x600")
+ctk.set_appearance_mode("system")
+ctk.set_default_color_theme("dark-blue")
 root.title("Finance Tracker")
 root.configure(bg="#74789E")
-label=ttk.Label(root,text="Finance Tracker")
+label=ctk.CTkLabel(root,text="Finance Tracker")
 label.pack(padx=25,pady=5)
 style=ttk.Style()
 style.theme_use("clam")
 notebook=ttk.Notebook(root)
-maintab=ttk.Frame(notebook)
-charts=ttk.Frame(notebook)
-budget_tab=ttk.Frame(notebook)
+maintab=ctk.CTKFrame(notebook)
+charts=ctk.CTKFrame(notebook)
+budget_tab=ctk.CTKFrame(notebook)
 notebook.add(maintab,text="Tracker")
 notebook.add(charts,text="Expenses")
 notebook.add(budget_tab,text="Budget")
-chartsframe=ttk.Frame(charts)
+chartsframe=ctk.CTKFrame(charts)
 chartsframe.pack(fill="both",expand=True,padx=5,pady=5)
 def refresh_progress():
     for widgets in progress_frame.winfo_children():
@@ -30,22 +33,18 @@ def refresh_progress():
     budget=database.get_budget()
     for category,limit_budget in budget:
         spent=spent_dict.get(category,0.0)
-        if limit_budget<=0:
-            messagebox.showerror("Warning","Enter the budget")
-            return
         if limit_budget>0:
             percent=(spent/limit_budget)*100
-        spent_budget=ttk.Label(progress_frame,text=f"{category},${spent:.2f},${limit_budget:.2f},%{percent:.0f}",)
+        spent_budget=ctk.CTkLabel(progress_frame,text=f"category:{category},spent:${spent:.2f},budget:${limit_budget:.2f},how much %spent{percent:.3f}",)
         spent_budget.pack(fill="both",pady=25)
         budget_left=ttk.Progressbar(progress_frame,orient="horizontal",maximum=100,length=300,mode="determinate",value=min(percent,100))
-        budget_left['value']=percent
         budget_left.pack(padx=10)
         if percent==100:
-            messagebox.showerror("Warning","Budget completed")
+            messagebox.showinfo("reminder","Budget completed")
         if 80<percent<90:
-            messagebox.showerror("Warning","10% budget left")
+            messagebox.showinfo("reminder","20% budget left")
         if 90<percent<100:
-            messagebox.showerroe("Warning","20% budget left")
+            messagebox.showinfo("reminder","10% budget left")
 
         
 def chart():
@@ -63,12 +62,12 @@ def chart():
         canvas=FigureCanvasTkAgg(fig,chartsframe)
         canvas.draw()
         canvas.get_tk_widget().pack(fill="both", expand=True)
-budget_frame=ttk.Frame(budget_tab)
+budget_frame=ctk.CTKFrame(budget_tab)
 budget_frame.pack(fill="x",padx=30,pady=25)
-budget_label=ttk.Label(budget_frame,text="Enter Your Budget")
+budget_label=ctk.CTkLabel(budget_frame,text="Enter Your Budget")
 budget_label.grid(row=0,column=0)
 
-progress_frame=ttk.Frame(budget_tab)
+progress_frame=ctk.CTKFrame(budget_tab)
 progress_frame.pack(fill="x",padx=15,pady=10)
 notebook.pack(fill="both",expand=True,padx=5,pady=5)
 category_budget=ttk.Combobox(budget_frame,width=35)
@@ -83,22 +82,22 @@ category_budget.current(0)
 category_budget.grid(row=0,column=1)
 category_budget.state(["readonly"])
 style.configure("B.TEntry",foreground="Dark Green")
-budget_entry=ttk.Entry(budget_frame,text="Enter the budget",style="B.TEntry")
+budget_entry=ctk.CTkEntry(budget_frame,text="Enter the budget",style="B.TEntry")
 budget_entry.grid(row=0,column=4)
 style.configure("Q.Tbutton",foreground="#C8A2C8")
-form_frame=ttk.LabelFrame(maintab,text="Add Expense", padding=10)
+form_frame=ctk.CTkLabelFrame(maintab,text="Add Expense", padding=10)
 form_frame.pack(fill="x",padx=15,pady=10)
-date_label=ttk.Label(form_frame,text="Date")
+date_label=ctk.CTkLabel(form_frame,text="Date")
 date_label.grid(row=0,column=0,padx=25)
-item=ttk.Label(form_frame,text="item")
+item=ctk.CTkLabel(form_frame,text="item")
 item.grid(row=0,column=2,padx=55)
-rate=ttk.Label(form_frame,text="Price")
+rate=ctk.CTkLabel(form_frame,text="Price")
 rate.grid(row=0,column=3,padx=55)
 style.configure("D.TEntry",foreground="red")
-date_entry=ttk.Entry(form_frame,style="D.TEntry")
+date_entry=ctk.CTkEntry(form_frame,style="D.TEntry")
 date_entry.grid(row=1,column=0,padx=25,pady=10)
 style.configure("I.TEntry",foreground="purple")
-item_entry=ttk.Entry(form_frame,style="I.TEntry")
+item_entry=ctk.CTkEntry(form_frame,style="I.TEntry")
 item_entry.grid(row=1,column=2,padx=25,pady=10)
 style.configure("C.TEntry",foreground="blue")
 category=ttk.Combobox(form_frame,width=25)
@@ -113,15 +112,15 @@ category.grid(column=1, row=1)
 category.current("0")
 category.state(["readonly"])
 style.configure("P.TEntry",foreground="seagreen")
-price_entry=ttk.Entry(form_frame,style="P.TEntry")
+price_entry=ctk.CTkEntry(form_frame,style="P.TEntry")
 price_entry.grid(row=1,column=3,padx=25,pady=10)
 style.configure("W.TEntry",foreground="seagreen")
-dollar_label=ttk.Label(form_frame,text="$")
+dollar_label=ctk.CTkLabel(form_frame,text="$")
 dollar_label.grid(row=1,column=4)
 selected_expense=None
-filter_frame=ttk.LabelFrame(maintab,text="Filter")
+filter_frame=ctk.CTkLabelFrame(maintab,text="Filter")
 filter_frame.pack(padx=20,pady=15)
-item_label=ttk.Label(filter_frame,text="Search Item")
+item_label=ctk.CTkLabel(filter_frame,text="Search Item")
 item_label.grid(row=0,column=0)
 
 def apply_filter():
@@ -134,9 +133,9 @@ def reset_filter():
     category_box.current(0)
     refresh_table()
 
-search_entry=ttk.Entry(filter_frame,width=25)
+search_entry=ctk.CTkEntry(filter_frame,width=25)
 search_entry.grid(row=1,column=0)
-category_label=ttk.Label(filter_frame,text="Search the Category")
+category_label=ctk.CTkLabel(filter_frame,text="Search the Category")
 category_label.grid(row=0,column=2)
 category_box=ttk.Combobox(filter_frame,width=25)
 category_box["values"]=('All',
@@ -155,7 +154,7 @@ reset_button.grid(row=0,column=3)
 style.configure("F.TButton",foreground="Dark Violet")
 filter_button=ttk.Button(filter_frame,text="Filter",style="F.TButton",command=apply_filter)
 filter_button.grid(row=0,column=4)
-table_frame=ttk.Frame(maintab)
+table_frame=ctk.CTKFrame(maintab)
 table_frame.rowconfigure(0,weight=1)
 table_frame.columnconfigure(0,weight=1)
 table_frame.pack(fill="both",padx=15,pady=10)
@@ -186,7 +185,7 @@ tree_table.tag_configure("Other",foreground="blue4")
 
 tree_table["show"]=["headings"]
 
-bottom_frame=ttk.Frame(maintab)
+bottom_frame=ctk.CTKFrame(maintab)
 bottom_frame.pack(fill="x",padx=15,pady=5)
 def refresh_table(rows=None):
     global total
@@ -205,6 +204,7 @@ def refresh_table(rows=None):
         tree_table.insert("",tk.END,values=row,tags=(row[2],))
     total_label.config(text=f"Total:{total}")
     chart()
+    refresh_progress()
 
 def addbutton():
     date_value=date_entry.get()
@@ -272,6 +272,7 @@ def addbudget():
     database.enter_budget(category_value,budget_value)
     category_budget.current(0)
     budget_entry.delete(0,tk.END)
+    refresh_progress()
 budget_button=ttk.Button(budget_frame,text="Submit",style="Q.TButton",command=addbudget)
 budget_button.grid(row=2,column=4)
 def update():
@@ -294,7 +295,7 @@ def update():
 update_btn=ttk.Button(bottom_frame,text="update",command=update)
 update_btn.pack(side=tk.RIGHT)
 
-total_label=ttk.Label(bottom_frame,text=" total=0.0$")
+total_label=ctk.CTkLabel(bottom_frame,text=" total=0.0$")
 total_label.place(relx=0.5,rely=0.2)
 refresh_table()
 root.mainloop()
