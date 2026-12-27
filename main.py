@@ -57,7 +57,6 @@ style.configure("B.TEntry",foreground="Dark Green")
 budget_entry=ttk.Entry(budget_tab,text="Enter the budget",style="B.TEntry")
 budget_entry.grid(row=0,column=4)
 style.configure("Q.TEntry",foreground="#C8A2C8")
-budget_button=ttk.Button(budget_tab,text="Submit")
 form_frame=ttk.LabelFrame(maintab,text="Add Expense", padding=10)
 form_frame.pack(fill="x",padx=15,pady=10)
 date_label=ttk.Label(form_frame,text="Date")
@@ -238,7 +237,19 @@ def edit(event):
     price_entry.insert(0,row_data[4])
 tree_table.bind("<<TreeviewSelect>>",edit)
 
-
+def addbudget():
+    budget_value=budget_entry.get()
+    category_value=category_budget.get()
+    if category_value is 'Select the type of Expense':
+        messagebox.ERROR("Warning","Category not selected")
+    if not budget_value:
+        messagebox.ERROR("Warning","Enter your budget")
+    database.budgets(budget_value,category_value)
+    category_budget.current(0)
+    budget_entry.delete(0,tk.END)
+    refresh_table()
+budget_button=ttk.Button(budget_tab,text="Submit",style="Q.TEntry",command=addbudget)
+budget_button.grid(row=2,column=4)
 def update():
     global selected_expense
     if selected_expense is not None:
