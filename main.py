@@ -23,6 +23,9 @@ notebook.add(charts,text="Expenses")
 notebook.add(budget_tab,text="Budget")
 chartsframe=ttk.Frame(charts)
 chartsframe.pack(fill="both",expand=True,padx=5,pady=5)
+def refresh_progress():
+    for widgets in progress_frame.winfo_children():
+        widgets.destroy()
 def chart():
         for widget in chartsframe.winfo_children():
             widget.destroy()
@@ -39,7 +42,12 @@ def chart():
         canvas.draw()
         canvas.get_tk_widget().pack(fill="both", expand=True)
 budget_frame=ttk.Frame(budget_tab)
-budget_frame.pack(fill="x")
+budget_frame.pack(fill="x",padx=30,pady=25)
+budget_label=ttk.Label(budget_frame,text="Enter Your Budget")
+budget_label.grid(row=0,column=0)
+
+progress_frame=ttk.Frame(budget_tab)
+progress_frame.pack(fill="x",padx=15,pady=10)
 notebook.pack(fill="both",expand=True,padx=5,pady=5)
 category_budget=ttk.Combobox(budget_frame,width=35)
 category_budget["values"]=('Select the type of Expense',
