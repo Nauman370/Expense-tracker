@@ -18,7 +18,7 @@ charts=ttk.Frame(notebook)
 notebook.add(maintab,text="Tracker")
 notebook.add(charts,text="Expenses")
 notebook.pack(fill="x",expand=True,padx=5,pady=5)
-chartsframe=ttk.Frame(charts,fill="both", expand=True)
+chartsframe=ttk.Frame(charts)
 chartsframe.pack(fill="both",expand=True,padx=5,pady=5)
 def chart():
         for widget in chartsframe.winfo_children():
