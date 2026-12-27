@@ -1,1 +1,10 @@
 __pycache__/database.cpython-314.pyc
+*.pyc
+*.pkg
+*.toc
+*.pyz
+*.txt
+*.html
+*.spec
+build/FinanceTracker/base_library.zip
+dist/expense.db
