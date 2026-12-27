@@ -64,13 +64,17 @@ def budgets():
                 cursor=database.cursor()
                 query=("""
                      CREATE TABLE IF NOT EXISTS budget(
-                     category_id TEXT PRIMARY KEY,
+                     category TEXT PRIMARY KEY,
                      limit_budget REAL)
                      """)
                 cursor.execute(query)
-def enter_budget(category_id,limit_budget):
+def enter_budget(category,limit_budget):
         with sqlite3.connect(database_path)as database:
                 cursor=database.cursor()
-                cursor.execute("INSERT INTO budget(category_id,limit_budget) VALUES(?,?)"
-                               ,(limit_budget))
-                
+                cursor.execute("INSERT OR REPLACE INTO budget(category,limit_budget) VALUES(?,?)",(category,limit_budget))
+def get_budget():
+        with sqlite3.connect(database_path) as database:
+                cursor=database.cursor()
+                cursor.execute("SELECT*FROM budget")                
+                cursor.fetchall()
+                return
