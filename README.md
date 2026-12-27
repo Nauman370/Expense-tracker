@@ -47,7 +47,10 @@ python -m PyInstaller --noconfirm --onefile --windowed --collect-all customtkint
 Your standalone executable will be generated inside the dist/ folder as FinanceTracker.exe.
 
 📂 Project Structure
-
-├── main.py          # CustomTkinter multi-tab UI, event handlers, charts & progress bars
-├── database.py      # SQLite3 connection, table initialization, and CRUD/filter queries
-└── README.md        # Project documentation
+Expense-tracker/
+main.py
+# CustomTkinter multi-tab UI, event handlers, charts & progress bars
+database.py
+# SQLite3 connection, table initialization, and CRUD/filter queries
+README.md
+# Project documentation
