@@ -15,7 +15,7 @@ label=ctk.CTkLabel(root,text="Finance Tracker")
 label.pack(padx=5,pady=3)
 style=ttk.Style()
 style.theme_use("clam")
-def theme_switch():
+def theme_toggle():
     switch=theme_switch.get()
     if switch==1:
         ctk.set_appearance_mode("system")
@@ -23,12 +23,12 @@ def theme_switch():
 
     else:
         ctk.set_appearance_mode("dark-blue")
-        theme_label("Dark Blue")
+        theme_label.configure("Dark Blue")
 header_frame=ctk.CTkFrame(root,height=50,fg_color="transparent")
 header_frame.pack(fill="both",padx=10,pady=5)
 theme_label=ctk.CTkLabel(header_frame)
 theme_label.pack(side="left",padx=10)
-theme_switch=ctk.CTkSwitch(header_frame,command=theme_switch)
+theme_switch=ctk.CTkSwitch(header_frame,command=theme_toggle)
 theme_switch.pack(side="right",padx=10)
 notebook=ctk.CTkTabview(root)
 maintab = notebook.add("Tracker")
