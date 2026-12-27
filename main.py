@@ -20,7 +20,15 @@ notebook.add(charts,text="Expenses")
 notebook.pack(fill="x",expand=True,padx=5,pady=5)
 chartsframe=ttk.Frame(charts)
 chartsframe.pack(fill="both",expand=True,padx=5,pady=5)
-def 
+def chart():
+        for widget in chartsframe.winfo_children():
+            widget.destroy()
+        data=database.category_sum()
+        category=[]
+        total=[]
+        for row in data:
+            category.append(row[0])
+            total.append(row[1])
 form_frame=ttk.LabelFrame(maintab,text="Add Expense", padding=10)
 form_frame.pack(fill="x",padx=15,pady=10)
 date_label=ttk.Label(form_frame,text="Date")
