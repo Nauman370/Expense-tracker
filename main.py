@@ -18,7 +18,7 @@ charts=ttk.Frame(notebook)
 notebook.add(maintab,text="Tracker")
 notebook.add(charts,text="Expenses")
 notebook.pack(fill="x",expand=True,padx=5,pady=5)
-chartsframe=ttk.Frame(charts)
+chartsframe=ttk.Frame(charts,fill="both", expand=True)
 chartsframe.pack(fill="both",expand=True,padx=5,pady=5)
 def chart():
         for widget in chartsframe.winfo_children():
@@ -34,6 +34,8 @@ def chart():
         ax.bar(category,total)
         canvas=FigureCanvasTkAgg(fig,chartsframe)
         canvas.draw()
+        canvas.get_tk_widget().pack(fill="both", expand=True)
+
 form_frame=ttk.LabelFrame(maintab,text="Add Expense", padding=10)
 form_frame.pack(fill="x",padx=15,pady=10)
 date_label=ttk.Label(form_frame,text="Date")
@@ -160,6 +162,7 @@ def refresh_table(rows=None):
             pass
         tree_table.insert("",tk.END,values=row,tags=(row[2],))
     total_label.config(text=f"Total:{total}")
+    chart()
 
 def addbutton():
     date_value=date_entry.get()
