@@ -11,19 +11,21 @@ root=ctk.CTk()
 root.geometry("800x600")
 root.title("Finance Tracker")
 root.configure(bg="#74789E")
+ctk.set_default_color_theme("dark-blue")
 label=ctk.CTkLabel(root,text="Finance Tracker")
 label.pack(padx=5,pady=3)
 style=ttk.Style()
 style.theme_use("clam")
+switch=0
 def theme_toggle():
     switch=theme_switch.get()
     if switch==1:
-        ctk.set_appearance_mode("system")
-        theme_label.configure(text="System")
+        ctk.set_appearance_mode("dark")
+        theme_label.configure(text="dark")
 
-    else:
-        ctk.set_appearance_mode("dark-blue")
-        theme_label.configure("Dark Blue")
+    if switch==0:
+        ctk.set_appearance_mode("light")
+        theme_label.configure(text="light")
 header_frame=ctk.CTkFrame(root,height=50,fg_color="transparent")
 header_frame.pack(fill="both",padx=10,pady=5)
 theme_label=ctk.CTkLabel(header_frame)
