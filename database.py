@@ -57,7 +57,7 @@ def category_sum():
                 cursor=database.cursor()
                 query="SELECT category,SUM(price) FROM expenses GROUP BY category"
                 cursor.execute(query)
-                return dict(cursor.fetchall())
+                return (cursor.fetchall())
 
 def budgets():
         with sqlite3.connect(database_path)as database:

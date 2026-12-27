@@ -26,6 +26,28 @@ chartsframe.pack(fill="both",expand=True,padx=5,pady=5)
 def refresh_progress():
     for widgets in progress_frame.winfo_children():
         widgets.destroy()
+    spent_dict=dict(database.category_sum())
+    budget=database.get_budget()
+    for category,limit_budget in budget:
+        spent=spent_dict.get(category,0.0)
+        if limit_budget<=0:
+            messagebox.showerror("Warning","Enter the budget")
+            return
+        if limit_budget>0:
+            percent=(spent/limit_budget)*100
+        spent_budget=ttk.Label(progress_frame,text=f"{category},${spent:.2f},${limit_budget:.2f},%{percent:.0f}",)
+        spent_budget.pack(fill="both",pady=25)
+        budget_left=ttk.Progressbar(progress_frame,orient="horizontal",maximum=100,length=300,mode="determinate",value=min(percent,100))
+        budget_left['value']=percent
+        budget_left.pack(padx=10)
+        if percent==100:
+            messagebox.showerror("Warning","Budget completed")
+        if 80<percent<90:
+            messagebox.showerror("Warning","10% budget left")
+        if 90<percent<100:
+            messagebox.showerroe("Warning","20% budget left")
+
+        
 def chart():
         for widget in chartsframe.winfo_children():
             widget.destroy()
