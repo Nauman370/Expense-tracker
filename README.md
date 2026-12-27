@@ -1,3 +1,4 @@
+<img width="1366" height="768" alt="Screenshot 2026-12-28 024854" src="https://github.com/user-attachments/assets/a26dc83f-c818-43cf-a203-69c37c261d8f" />
 # Expense-tracker
 
 
