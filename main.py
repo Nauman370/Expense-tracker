@@ -17,7 +17,7 @@ label=ctk.CTkLabel(root,text="Finance Tracker")
 label.pack(padx=5,pady=3)
 style=ttk.Style()
 style.theme_use("clam")
-header_frame=ctk.CTkFrame(root,height=50,fg_color=transparent)
+header_frame=ctk.CTkFrame(root,height=50,fg_color="transparent")
 header_frame.pack(fill="both",padx=10,pady=5,)
 
 notebook=ctk.CTkTabview(root)
