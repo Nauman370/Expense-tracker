@@ -71,6 +71,6 @@ def budgets():
 def enter_budget(category_id,limit_budget):
         with sqlite3.connect(database_path)as database:
                 cursor=database.cursor()
-                cursor.execute("INSERT INTO budget(limit_budget) VALUES(?)"
+                cursor.execute("INSERT INTO budget(category_id,limit_budget) VALUES(?,?)"
                                ,(limit_budget))
                 
