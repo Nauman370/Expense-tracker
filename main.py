@@ -203,7 +203,7 @@ def refresh_table(rows=None):
     for row in rows:
         try:
             total+=float(row[4])
-        except ValueError:
+        except (ValueError,TypeError):
             pass
         tree_table.insert("",tk.END,values=row,tags=(row[2],))
     total_label.configure(text=f"Total:{total}")
